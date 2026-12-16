@@ -70,6 +70,7 @@ public:
             offset += 4;
         }
         glNamedBufferSubData(ebo, 0, indices.size() * sizeof(unsigned int), indices.data());
+        glBindVertexArray(vao);
     }
 
     ~RenderGeometry() {
@@ -169,7 +170,6 @@ public:
             return;
         constexpr GLintptr BUFFER_OFFSET_START = 0;
         glNamedBufferSubData(vbo, BUFFER_OFFSET_START, vertexAccumulator.size() * sizeof(Vertex), vertexAccumulator.data());
-        glBindVertexArray(vao);
         //
         const size_t spriteCount = vertexAccumulator.size() / 4;
         glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(spriteCount * 6), GL_UNSIGNED_INT, nullptr);
