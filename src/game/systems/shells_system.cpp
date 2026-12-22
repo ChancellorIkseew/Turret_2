@@ -145,7 +145,7 @@ static void finalizeShells(ShellsPool& shellsPool, ParticlesPool& particlesPool,
         const int shardsCount = preset.shardsCount;
         const PixelCoord shardSize(1.0f, preset.visual.size.y);
         for (int j = 0; j < shardsCount; ++j) {
-            const float angle = util::randAngleRad(static_cast<uint32_t>(j * (tickCount % 255)));
+            const float angle = util::randAngleRad((uint32_t(tickCount % 0xFF'FF'00'00 + j)));
             particlesPool.addParticle(soa.position[i], shardSize, angle, 0.f, SPEED, 0.f, cl::BEIGE, 0, lifeTime * 2, PType::shard);
         }
     }
